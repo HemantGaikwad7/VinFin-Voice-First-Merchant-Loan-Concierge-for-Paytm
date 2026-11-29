@@ -1,5 +1,7 @@
 # VaniFin — Voice-First Merchant Loan Concierge (Hackathon build)
 
+🎥 **Video Demo:** [Watch VaniFin in Action](https://www.youtube.com/watch?v=mC31WC1TyMM)
+
 Track 2 · AI-Powered Financial Journeys. **Every tool used is free.**
 
 A shopkeeper hears about the loan on the Soundbox, talks in Hindi, Marathi or English, sees the application fill itself, hears the Key Fact Statement (KFS) in plain language with clause citations, and e-signs with OTP. Rejected merchants get a reason and a plan.
