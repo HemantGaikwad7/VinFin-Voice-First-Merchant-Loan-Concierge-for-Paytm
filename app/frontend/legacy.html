@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Today's Loan Flow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page legacy">
+    <p style="font-size:12px;color:var(--ink-3)">A/B DEMO · Typical current flow: same loan, English-only, no assistant</p>
+    <h1>Business Loan — Key Fact Statement</h1>
+    <p class="sub" id="who"></p>
+
+    <div class="panel card">
+      <table id="summary"></table>
+    </div>
+    <br>
+    <div class="scroll fine" id="terms"></div>
+    <br>
+    <div class="panel card">
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px">
+        <input type="checkbox" id="agree">
+        I have read and understood the Key Fact Statement, the Most Important Terms and Conditions and the Loan Agreement, and I hereby provide my consent to the lender and Lending Service Provider for the auto-debit of instalments from my settlements and for sharing my information with Credit Information Companies.
+      </label>
+      <div class="row-actions">
+        <button class="btn" id="accept" disabled>Accept &amp; e-Sign</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const t0 = Date.now();
+    const inr = (n) => "Rs. " + Number(n).toLocaleString("en-IN");
+    fetch("/api/legacy").then((r) => r.json()).then(({ kfs, quote: q, merchant: m }) => {
+      document.getElementById("who").textContent = `${m.name} · ${m.shop.en} · Lender: ${kfs.lender.name} (${kfs.lender.type}) · LSP: ${kfs.lsp} · ${kfs.version}`;
+      const rows = [
+        ["Sanctioned loan amount", inr(q.amount)], ["Loan tenure", `${q.tenure_days} days`],
+        ["Rate of interest (reducing balance)", "24.00% p.a."], ["Repayment frequency / instalment", `Daily / ${inr(q.instalment)}`],
+        ["Processing fee (incl. 18% GST)", inr(q.fee)], ["Net disbursed amount", inr(q.net)],
+        ["Total amount payable by borrower", inr(q.total)], ["Total cost of credit", inr(q.cost)],
+        ["Annual Percentage Rate (APR)", `${q.apr}%`], ["Penal / late charges", "Refer Clause C5"],
+        ["Foreclosure charges", "Refer Clause C6"], ["Cooling-off / look-up period", "Refer Clause C7"],
+      ];
+      document.getElementById("summary").innerHTML = "<tr><th>Parameter</th><th>Details</th></tr>" +
+        rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+      const filler = "The Borrower agrees that all terms herein shall be read together with the Loan Agreement and the Most Important Terms and Conditions (MITC), and in case of any inconsistency the provisions of the Loan Agreement shall prevail to the extent permissible under applicable law, including directions issued by the Reserve Bank of India from time to time. ";
+      document.getElementById("terms").innerHTML = "<b>PART B — TERMS AND CONDITIONS</b><br><br>" +
+        kfs.clauses.map((c) => `<p><b>${c.id}. ${c.title.toUpperCase()}.</b> ${c.text} ${filler}</p>`).join("");
+    });
+    document.getElementById("agree").onchange = (e) => (document.getElementById("accept").disabled = !e.target.checked);
+    document.getElementById("accept").onclick = () => {
+      const secs = Math.round((Date.now() - t0) / 1000);
+      location.href = `quiz.html?mode=legacy&seconds=${secs}`;
+    };
+  </script>
+</body>
+</html>

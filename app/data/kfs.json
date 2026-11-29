@@ -1,0 +1,75 @@
+{
+  "product": "Merchant Business Loan (Daily or Monthly Repayment)",
+  "lender": {
+    "name": "Sahyog Finance Ltd.",
+    "name_local": { "en": "Sahyog Finance Ltd.", "hi": "सहयोग फ़ाइनेंस लिमिटेड", "mr": "सहयोग फायनान्स लिमिटेड" },
+    "type": "NBFC registered with the Reserve Bank of India",
+    "reg_no": "DEMO-NBFC-0001",
+    "grievance": "Grievance Redressal Officer, Sahyog Finance Ltd. · grievance@sahyog.example",
+    "fictional": true
+  },
+  "lsp": "Paytm (Lending Service Provider)",
+  "version": "KFS-DEMO-2026.12",
+  "clauses": [
+    {
+      "id": "C1",
+      "title": "Loan amount and disbursal",
+      "text": "The sanctioned loan amount, net of the processing fee and applicable taxes, shall be credited directly to the Borrower's registered and verified bank account within 24 hours of execution of the loan agreement via e-sign. No disbursal shall be made to any third-party account.",
+      "keywords": ["disbursal", "disburse", "credit", "receive", "account", "bank", "kitna milega", "milega", "khata", "khate", "पैसा", "मिलेगा", "मिलेंगे", "खाते", "खाता", "आएगा", "आएंगे", "हातात", "मिळेल", "मिळणार", "खात्यात", "जमा", "net", "kab aayega", "कब आएगा"]
+    },
+    {
+      "id": "C2",
+      "title": "Rate of interest and Annual Percentage Rate (APR)",
+      "text": "Interest shall be charged at 24% per annum on a reducing-balance basis, computed daily for daily repayment and monthly for monthly EMI repayment. The Annual Percentage Rate (APR), inclusive of the processing fee, is disclosed in the loan-specific section of this Key Fact Statement. The rate is fixed for the tenure of the loan.",
+      "keywords": ["interest", "rate", "apr", "byaj", "byaaj", "ब्याज", "दर", "व्याज", "व्याजदर", "total", "टोटल", "कुल", "एकूण", "cost", "लागत", "खर्च", "kharcha", "kitna dena", "कितना देना", "महंगा", "mehenga", "percent", "प्रतिशत", "टक्के"]
+    },
+    {
+      "id": "C3",
+      "title": "Processing fee",
+      "text": "A one-time processing fee of 2% of the sanctioned loan amount plus 18% GST is payable and shall be deducted upfront from the disbursal amount. No other fees, charges or commissions are payable by the Borrower other than those disclosed in this Key Fact Statement.",
+      "keywords": ["processing", "fee", "fees", "charge", "charges", "hidden", "फीस", "फ़ीस", "शुल्क", "चार्ज", "प्रोसेसिंग", "छिपी", "छुपी", "लपलेले", "gst", "जीएसटी", "कमीशन", "commission"]
+    },
+    {
+      "id": "C4",
+      "title": "Repayment schedule",
+      "text": "The Borrower may choose, before signing, to repay either (a) in equal daily instalments, auto-deducted from the Borrower's Paytm merchant settlements, or (b) in equal monthly instalments (EMI), collected every 30 days from the registered bank account through e-mandate (UPI AutoPay or NACH), for the tenure selected. Where a day's settlement is insufficient for a daily instalment, the unpaid instalment shall be carried forward and recovered from subsequent settlements.",
+      "keywords": ["daily", "monthly", "मासिक", "महीने की किश्त", "हर महीने", "दरमहा", "महिन्याचा", "autopay", "mandate", "nach", "ऑटोपे", "repay", "repayment", "instalment", "installment", "emi", "deduct", "deduction", "roz", "rozana", "रोज़", "रोज", "रोज़ाना", "किश्त", "किस्त", "कटेगा", "कटेंगे", "काटेगा", "चुकाना", "दररोज", "हप्ता", "कापले", "कापणार", "settlement", "सेटलमेंट", "kaise chukana", "कैसे चुकाना"]
+    },
+    {
+      "id": "C5",
+      "title": "Missed instalments, zero-sales days and late fee",
+      "text": "No penalty shall be levied for up to 3 days of missed or insufficient payment: 3 consecutive days for daily instalments, or 3 days after the due date for a monthly EMI; such amounts shall be carried forward. Thereafter, a late fee of Rs. 50 per day shall apply, capped at Rs. 1,500 per calendar month. Instalments overdue beyond 30 days shall be reported to Credit Information Companies.",
+      "keywords": ["late", "miss", "missed", "penalty", "fine", "zero", "sale", "sales", "nahi hui", "बिक्री", "सेल", "जुर्माना", "पेनल्टी", "लेट", "देर", "दंड", "विक्री", "झाली नाही", "नहीं हुई", "नही हुई", "बंद रही", "दुकान बंद", "chutti", "छुट्टी", "बीमार", "cibil", "सिबिल", "credit score", "bureau", "overdue", "तारीख", "tareekh", "tarikh", "due", "due date", "नहीं हुआ", "नही हुआ", "bounce", "बाउंस", "नसतील", "नसेल", "तारखेला", "short", "कम पड़"]
+    },
+    {
+      "id": "C6",
+      "title": "Prepayment and foreclosure",
+      "text": "Part-prepayment is permitted at any time without charge. The Borrower may foreclose the loan at any time after 30 days from disbursal on payment of the outstanding principal, accrued interest and a foreclosure charge of 2% of the outstanding principal plus applicable GST.",
+      "keywords": ["prepay", "prepayment", "foreclose", "foreclosure", "close", "early", "jaldi", "pehle", "जल्दी", "पहले", "बंद करना", "बंद कर", "चुका दूँ", "चुका दूं", "लवकर", "आधी", "आधीच", "फेड", "preclose", "pura", "पूरा"]
+    },
+    {
+      "id": "C7",
+      "title": "Cooling-off / look-up period",
+      "text": "The Borrower may exit the loan within 3 days of disbursal by repaying the principal and proportionate interest for the days elapsed, without any penalty. The processing fee is non-refundable.",
+      "keywords": ["cancel", "cooling", "exit", "return", "wapas", "वापस", "कैंसल", "रद्द", "मन बदल", "नहीं चाहिए", "परत", "नको", "look-up", "lookup", "undo"]
+    },
+    {
+      "id": "C8",
+      "title": "Grievance redressal",
+      "text": "Complaints may be raised through the in-app Help section or with the Grievance Redressal Officer of the lender. If a complaint is not resolved within 30 days, the Borrower may approach the RBI Integrated Ombudsman.",
+      "keywords": ["complaint", "grievance", "problem", "shikayat", "शिकायत", "तक्रार", "ombudsman", "लोकपाल", "help", "मदद", "issue", "dispute", "विवाद"]
+    },
+    {
+      "id": "C9",
+      "title": "Use and sharing of data",
+      "text": "The Borrower's data shall be collected, used and shared only with the lender and Credit Information Companies, for the purpose of this loan and with the Borrower's explicit consent. Data shall not be shared with any other third party.",
+      "keywords": ["data", "privacy", "information", "share", "डेटा", "डाटा", "जानकारी", "माहिती", "प्राइवेसी", "गोपनीय", "safe", "सुरक्षित"]
+    },
+    {
+      "id": "C10",
+      "title": "Lender and Lending Service Provider",
+      "text": "This loan is sanctioned and disbursed by Sahyog Finance Ltd., an NBFC registered with the Reserve Bank of India. Paytm acts as the Lending Service Provider and does not lend from its own books.",
+      "keywords": ["lender", "nbfc", "who", "kaun", "कौन", "कोण", "company", "कंपनी", "rbi", "आरबीआई", "bank", "बैंक", "भरोसा", "trust", "safe", "असली", "fraud", "फ्रॉड"]
+    }
+  ]
+}

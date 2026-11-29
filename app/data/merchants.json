@@ -1,0 +1,64 @@
+[
+  {
+    "id": "M001",
+    "name": "Ramesh Patil",
+    "first": { "en": "Ramesh", "hi": "रमेश", "mr": "रमेश" },
+    "shop": { "en": "Patil Kirana Stores", "hi": "पाटील किराना स्टोर्स", "mr": "पाटील किराणा स्टोअर्स" },
+    "city": "Pune",
+    "phone": "98XXXXX210",
+    "pan": "ABCPP••••K",
+    "bank": "SBI ••4321",
+    "kyc": "Verified · Aadhaar e-KYC",
+    "vintage_months": 14,
+    "active_days_30": 28,
+    "avg_daily_sales": 7200,
+    "soundbox": true,
+    "eligible": true,
+    "limit": 75000,
+    "default_lang": "mr"
+  },
+  {
+    "id": "M002",
+    "name": "Sunita Sharma",
+    "first": { "en": "Sunita", "hi": "सुनीता", "mr": "सुनीता" },
+    "shop": { "en": "Sharma Tailors", "hi": "शर्मा टेलर्स", "mr": "शर्मा टेलर्स" },
+    "city": "Jaipur",
+    "phone": "97XXXXX845",
+    "pan": "DKSPS••••L",
+    "bank": "Bank of Baroda ••7719",
+    "kyc": "Verified · Aadhaar e-KYC",
+    "vintage_months": 22,
+    "active_days_30": 26,
+    "avg_daily_sales": 3100,
+    "soundbox": true,
+    "eligible": true,
+    "limit": 30000,
+    "default_lang": "hi"
+  },
+  {
+    "id": "M003",
+    "name": "Arjun Nair",
+    "first": { "en": "Arjun", "hi": "अर्जुन", "mr": "अर्जुन" },
+    "shop": { "en": "Arjun Mobile Repair", "hi": "अर्जुन मोबाइल रिपेयर", "mr": "अर्जुन मोबाईल रिपेअर" },
+    "city": "Mumbai",
+    "phone": "99XXXXX031",
+    "pan": "BHXPN••••Q",
+    "bank": "HDFC ••2290",
+    "kyc": "Verified · Aadhaar e-KYC",
+    "vintage_months": 2,
+    "active_days_30": 11,
+    "avg_daily_sales": 1800,
+    "soundbox": true,
+    "eligible": false,
+    "limit": 0,
+    "default_lang": "hi",
+    "rejection": {
+      "reasons": [
+        { "key": "vintage", "have": 2, "need": 6 },
+        { "key": "consistency", "have": 11, "need": 20 }
+      ],
+      "days_to_eligible": 120,
+      "expected_offer": 20000
+    }
+  }
+]

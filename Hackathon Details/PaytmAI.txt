@@ -1,0 +1,29 @@
+The Paytm Build for India Ai Hackathon – Mumbai Edition brings together developers, AI enthusiasts, researchers & builders to build innovative solutions for real-world fintech challenges.
+
+Organized by Paytm in collaboration with devSemble, the hackathon gives participants an opportunity to explore AI, build impactful products, and solve meaningful challenges across the Paytm ecosystem.
+
+WHY PARTICIPATE?
+Solve real-world fintech challenges using AI.
+Explore potential hiring opportunities with Paytm and showcase your skills to industry teams.
+Compete for exciting prizes, rewards, and recognition.
+Build and showcase your solution at the offline hackathon in Mumbai.
+Connect with fellow developers, builders, and AI enthusiasts.
+WHAT YOU'LL BUILD
+
+
+Track 2: AI-Powered Financial Journeys
+
+Make Insurance, Lending and Fintech simpler, faster and more human.
+
+Reimagine customer-facing journeys across Insurance, Lending and Fintech using AI. Focus on removing friction, reducing complexity, and helping customers complete critical financial journeys faster and with greater confidence.
+
+
+Problem Statements
+
+AI Powered Financial Journey
+Make Insurance, Lending and Fintech simpler, faster and more human.
+
+Reimagine customer-facing journeys across Insurance, Lending and Fintech using AI. Focus on removing friction, reducing complexity, and helping customers complete critical financial journeys faster and with greater confidence.
+
+paytmai
+Difficulty: Medium

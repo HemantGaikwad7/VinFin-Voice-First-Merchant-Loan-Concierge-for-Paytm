@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comprehension Check</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page" style="max-width:680px">
+    <p style="font-size:12px;color:var(--ink-3)" id="modeLbl"></p>
+    <h1>3-question check</h1>
+    <p class="sub">Answer from memory — don't go back to the screen.
+      <select id="lang" style="margin-left:8px">
+        <option value="hi">हिंदी</option><option value="mr">मराठी</option><option value="en">English</option>
+      </select>
+    </p>
+    <form id="form"></form>
+    <button class="btn" id="submit">Submit</button>
+    <div id="result" class="panel card hidden" style="margin-top:16px"></div>
+  </div>
+  <script>
+    const P = new URLSearchParams(location.search);
+    const mode = P.get("mode") || "legacy", sid = P.get("sid"), seconds = Number(P.get("seconds") || 0);
+    const langSel = document.getElementById("lang");
+    langSel.value = P.get("lang") || "hi";
+    document.getElementById("modeLbl").textContent =
+      (mode === "legacy" ? "A · TODAY'S FLOW" : "B · VANIFIN VOICE FLOW") + (seconds ? ` · decision time ${seconds}s` : "");
+    let questions = [];
+    async function load() {
+      const r = await fetch(`/api/quiz?mode=${mode}&lang=${langSel.value}${sid ? "&sid=" + sid : ""}`).then((r) => r.json());
+      questions = r.questions;
+      document.getElementById("form").innerHTML = questions.map((q, i) => `
+        <div class="q"><p>${i + 1}. ${q.q}</p>
+        ${q.options.map((o, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")}</div>`).join("");
+    }
+    langSel.onchange = load;
+    load();
+    document.getElementById("submit").onclick = async () => {
+      const answers = questions.map((_, i) => Number((document.querySelector(`input[name=q${i}]:checked`) || {}).value ?? -1));
+      const r = await fetch("/api/quiz", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode, lang: langSel.value, session_id: sid, answers, seconds }) }).then((r) => r.json());
+      r.correct.forEach((c, i) => document.querySelectorAll(`input[name=q${i}]`).forEach((inp) => {
+        inp.disabled = true;
+        if (Number(inp.value) === c) inp.parentElement.classList.add("right");
+        else if (inp.checked) inp.parentElement.classList.add("wrong");
+      }));
+      document.getElementById("submit").disabled = true;
+      const res = document.getElementById("result");
+      res.classList.remove("hidden");
+      res.innerHTML = `<div class="stat"><div class="n">${r.score} / ${r.total}</div><div class="l">correct</div></div>
+        <div class="row-actions"><a class="btn" href="dashboard.html">See A/B dashboard</a>
+        <a class="btn ghost" href="${mode === "legacy" ? "/" : "legacy.html"}">Try the ${mode === "legacy" ? "VaniFin" : "today's"} flow</a></div>`;
+    };
+  </script>
+</body>
+</html>

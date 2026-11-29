@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VaniFin — Merchant Loan Concierge</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/">
+      <span class="logo-mark"><i></i><i></i><i></i></span>
+      <span><b>VaniFin</b><small>Voice-first merchant loans · demo</small></span>
+    </a>
+    <div class="top-controls">
+      <label>Merchant
+        <select id="merchant"></select>
+      </label>
+      <label>Language
+        <select id="lang">
+          <option value="hi">हिंदी / Hinglish</option>
+          <option value="mr">मराठी</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <label>Engine
+        <span class="engine" id="engine">
+          <button data-e="llm" title="LLM with tool calling + guardrails">AI</button>
+          <button data-e="rules" title="Offline rule engine — no internet or API key">Offline</button>
+        </span>
+      </label>
+      <span class="top-links">
+        <a href="legacy.html" target="_blank">Today's flow ↗</a>
+        <a href="dashboard.html" target="_blank">Dashboard ↗</a>
+      </span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ============ LEFT: conversation ============ -->
+    <section class="col">
+      <div class="panel card">
+        <div class="soundbox">
+          <div class="sb-device" id="sbDevice" aria-hidden="true"></div>
+          <div class="sb-text" id="sbText"><b>Soundbox nudge</b><br>Proactive offer, spoken on the merchant's Soundbox.</div>
+          <button class="btn small" id="sbPlay">▶ Play nudge</button>
+        </div>
+      </div>
+
+      <div class="panel chat-panel">
+        <div class="chat-head">
+          <b>Conversation</b>
+          <span class="pill" id="enginePill">Offline</span>
+          <span class="spacer"></span>
+          <label class="toggle"><input type="checkbox" id="autoSpeak" checked> Speak replies</label>
+          <button class="btn ghost small" id="restart" title="Start a new conversation">↺ Restart</button>
+        </div>
+        <div class="chat-log" id="log" aria-live="polite"></div>
+        <div class="composer">
+          <button class="mic" id="mic" title="Tap to speak">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
+          </button>
+          <input id="text" placeholder="Tap the mic and speak, or type here…" autocomplete="off">
+          <button class="btn" id="send">Send</button>
+        </div>
+        <div class="hint" id="hint">Try: “दिवाली के लिए स्टॉक लेना है” · “40 हज़ार, 9 महीने” · “अगर किसी दिन सेल नहीं हुई तो?” · “समझ गया”</div>
+      </div>
+    </section>
+
+    <!-- ============ RIGHT: live application ============ -->
+    <section class="col">
+      <div class="panel">
+        <div class="stepper" id="stepper"></div>
+      </div>
+
+      <div class="panel card hidden handoff" id="handoffCard">📞 Human callback requested — an agent will call within 10 minutes.</div>
+
+      <!-- Rejection coach -->
+      <div class="panel card hidden" id="rejectCard">
+        <h3>Rejection Coach <span class="pill bad">Not eligible today</span></h3>
+        <div id="reasons"></div>
+        <div class="field"><label>Estimated time to eligibility</label><div class="v" id="rjDays"></div></div>
+        <div class="field" style="margin-top:6px"><label>Estimated offer after that</label><div class="v" id="rjOffer"></div></div>
+      </div>
+
+      <div class="panel card" id="profileCard">
+        <h3>Merchant details <span class="pill ok">Pre-filled · no typing</span></h3>
+        <div class="grid2" id="profile"></div>
+      </div>
+
+      <div class="panel card" id="loanCard">
+        <h3>Loan <span class="pill" id="purposePill">—</span></h3>
+        <div class="lender" id="lenderBox">
+          <div class="lender-mark" aria-hidden="true">₹</div>
+          <div class="lender-txt">
+            <div class="lender-lbl">Lender</div>
+            <div class="lender-name"><span id="lenderName">—</span> <span class="pill warn" id="lenderDemo">Demo · fictional</span></div>
+            <div class="lender-sub" id="lenderSub"></div>
+          </div>
+          <button class="cite" id="lenderCite" title="Show clause C10">C10</button>
+        </div>
+        <div class="freq-row">
+          <span class="freq-lbl">Repayment</span>
+          <div class="seg" id="freqSeg">
+            <button data-f="daily" class="on">Daily · from settlements</button>
+            <button data-f="monthly">Monthly EMI · auto-debit</button>
+          </div>
+        </div>
+        <div class="err" id="freqErr"></div>
+        <div class="grid2">
+          <div class="field big" data-k="amount"><label>Loan amount</label><div class="v"><span class="empty">Waiting for conversation…</span></div></div>
+          <div class="field big" data-k="inst"><label id="instLbl">Daily deduction</label><div class="v"><span class="empty">—</span></div></div>
+          <div class="field" data-k="tenure"><label>Tenure</label><div class="v"><span class="empty">—</span></div></div>
+          <div class="field" data-k="pct"><label>Share of sales</label><div class="v"><span class="empty">—</span></div><div class="meter" id="pctMeter"><i></i></div></div>
+          <div class="field" data-k="fee"><label>Processing fee (incl. GST)</label><div class="v"><span class="empty">—</span></div></div>
+          <div class="field" data-k="net"><label>Money to your bank</label><div class="v"><span class="empty">—</span></div></div>
+          <div class="field" data-k="total"><label>Total repayable</label><div class="v"><span class="empty">—</span></div></div>
+          <div class="field" data-k="apr"><label>APR (all-in yearly cost)</label><div class="v"><span class="empty">—</span></div></div>
+        </div>
+      </div>
+
+      <div class="panel card hidden" id="schedCard">
+        <h3>Repayment schedule &amp; extra payments <span class="pill" id="schedPill">C6 · prepayment</span></h3>
+        <div class="seg" id="schedKind">
+          <button data-k="none" class="on">Original plan</button>
+          <button data-k="part">Pay extra</button>
+          <button data-k="close">Close early</button>
+        </div>
+        <div class="sched-controls" id="schedControls">
+          <label id="extraWrap">Extra amount (₹)
+            <input type="number" id="extraAmt" min="1000" step="1000" value="10000">
+          </label>
+          <label class="grow">When: <b id="afterLbl"></b>
+            <input type="range" id="afterDay" min="1" max="179" value="60">
+          </label>
+          <label id="modeWrap">After paying extra
+            <select id="schedMode">
+              <option value="tenure">Finish sooner (save most)</option>
+              <option value="emi">Lower instalment</option>
+            </select>
+          </label>
+        </div>
+        <div class="err" id="schedErr"></div>
+        <div class="tiles" id="schedTiles"></div>
+        <div class="sched-note" id="schedNote"></div>
+        <div class="tbl-wrap sched-tbl"><table class="sched" id="schedTable"></table></div>
+        <div class="row-actions">
+          <button class="btn ghost small" id="dailyToggle">Show full schedule</button>
+          <button class="btn ghost small" id="csvBtn">⬇ Download CSV</button>
+        </div>
+        <div class="tbl-wrap sched-daily hidden" id="dailyWrap"><table class="sched" id="dailyTable"></table></div>
+      </div>
+
+      <div class="panel card consent-box hidden" id="consentCard">
+        <h3>Consent &amp; e-Sign <span class="pill warn">Last step</span></h3>
+        <div style="font-size:13px;color:var(--ink-2)">Verbal acknowledgement recorded:</div>
+        <div class="ack-quote" id="ackQuote"></div>
+        <div class="otp-row">
+          <input id="otp" inputmode="numeric" maxlength="6" placeholder="OTP">
+          <button class="btn ok" id="esign">e-Sign &amp; accept</button>
+        </div>
+        <div style="font-size:12px;color:var(--ink-3);margin-top:6px">Demo OTP: <b id="demoOtp">123456</b> · OTP e-sign stays mandatory; voice adds proof of understanding.</div>
+        <div class="err" id="otpErr"></div>
+      </div>
+
+      <div class="panel card success hidden" id="doneCard">
+        <div class="big">✓ Loan accepted</div>
+        <div id="doneInfo" style="font-size:14px;color:var(--ink-2);margin-top:4px"></div>
+        <div class="row-actions">
+          <button class="btn small" id="recapBtn">▶ Weekly voice recap</button>
+          <a class="btn small ghost" id="quizLink" target="_blank">Take the 3-question check ↗</a>
+        </div>
+      </div>
+
+      <div class="panel card">
+        <h3>Key Fact Statement <span class="pill" id="kfsVer"></span></h3>
+        <div class="kfs-list" id="kfs"></div>
+      </div>
+
+      <div class="panel card">
+        <details class="trace">
+          <summary>Under the hood — tool calls &amp; guardrails (last turn)</summary>
+          <pre id="trace">No turns yet.</pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
